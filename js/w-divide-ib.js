@@ -104,7 +104,7 @@
     var lay = null, narrow = false, key = K.pinKey(S);
     /* the motion runs 1.25 times faster than written, as at the IGCSE level; each step: its motion, then the reading of
        the names new at its end (WKit.timeline) */
-    var TL = K.timeline(M, 1.25, MOTION, 'IB ' + title, function (m) { var g = {}; render(m, 3, g); return labelsAt(m, 3, g).map(function (q) { return q.text; }); }),
+    var TL = K.timeline(M, 1.25, MOTION, 'IB ' + title, function (m) { var g = {}; render(m, 3, g); return labelsAt(m, 3, g).map(function (q) { return q.text; }); }, K.readAt(STEPS)),
         R = TL.R, clock = TL.clock;
     /* the names at a moment need that moment's drawing (render fills g) */
     var itemsAt = K.itemsOf(function () { return lay; }, function (tt) { var m = clock(tt), g = {}; render(m, 3, g); return labelsAt(m, 3, g); }, true), memo = {};

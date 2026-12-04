@@ -136,7 +136,7 @@
       '<p class="wx__end" data-s="6" data-at="' + AT_END.toFixed(1) + '">' + c.end + '</p>';
     fig.appendChild(d);
     /* each step: its motion, then a short beat (no names on a picture to read; WKit.timeline) */
-    var TL = K.timeline(M), R = TL.R, clock = TL.clock;
+    var TL = K.timeline(M, null, null, null, null, K.readAt(K.readerSteps(STEPS, M, spec.cards))), R = TL.R, clock = TL.clock;
     var parts = Array.prototype.slice.call(d.querySelectorAll('[data-s]'));
     var heads = Array.prototype.slice.call(d.querySelectorAll('th[data-col], th[data-row]'));
     /* each gamete of the square is a copy of one in the gametes line: the man's (the parent on the right) fly to the top,

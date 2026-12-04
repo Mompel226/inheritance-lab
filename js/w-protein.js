@@ -85,7 +85,7 @@
       ['ibhl', 'RNA polymerase adds each nucleotide to the **3′ end** of the growing RNA, so the RNA is made in the **5′ to 3′** direction.']] },
     { h: 'A copy of the whole gene', p: [
       ['ig', 'The mRNA is a **copy of the whole gene**.'], ['ig', 'The **gene stays in the nucleus**.', 'card'],
-      ['ib', 'RNA polymerase moves along the whole gene, and the mRNA grows until it is thousands of bases long. Then the mRNA and the enzyme separate from the DNA. The DNA is not changed: the same template can be transcribed again and again for the life of the cell. Not all genes in a cell are expressed at one time: transcription, the first stage of **gene expression**, is a key stage at which a cell starts or stops the expression of a gene.'],
+      ['ib', 'RNA polymerase moves along the whole gene until the mRNA is thousands of bases long; then the mRNA and the enzyme separate from the DNA, which is not changed and can be transcribed again and again for the life of the cell. Not all genes are expressed at one time: transcription, the first stage of **gene expression**, is a key stage at which a cell starts or stops expressing a gene.'],
       /* D1.2.15 (HL) */
       ['ibhl', 'Before it leaves the nucleus, this first RNA (pre-mRNA) is modified, which is not drawn here: the **introns** are removed, the **exons** are spliced together, and a **5′ cap** and a **3′ poly-A tail** are added.']] },
     { h: 'To the cytoplasm', p: [
@@ -110,7 +110,7 @@
     { h: 'A small RNA brings an amino acid', p: [
       ['ig', 'The **sequence of bases** in the mRNA decides which amino acid comes next.', 'card'],
       /* D1.2.6–D1.2.9 */
-      ['ib', 'Each small RNA, a **tRNA**, brings one **amino acid**. Three bases of the tRNA (its **anticodon**) pair with three bases of the mRNA (a **codon**). One codon codes for one amino acid: here GCU codes for **alanine** (the key gives each one). The code is a **triplet** because 4 bases read in pairs give only 16 codes, too few for 20 amino acids; read in threes they give 64. So most amino acids have more than one codon: the code is **degenerate**. Almost every organism uses the same code: the code is **universal**.']] },
+      ['ib', 'Each small RNA, a **tRNA**, brings one **amino acid**: three bases of the tRNA (its **anticodon**) pair with three bases of the mRNA (a **codon**). One codon codes for one amino acid: here GCU codes for **alanine** (the key gives each one). The code is a **triplet** because 4 bases read in pairs give only 16 codes, too few for 20 amino acids; read in threes they give 64. So most amino acids have more than one codon: the code is **degenerate**. Almost every organism uses the same code: the code is **universal**.']] },
     { h: 'Joining the amino acids', p: [
       ['ig', 'The **mRNA passes through the ribosome**, and the **ribosome assembles amino acids** into a protein. The **sequence of bases** in the mRNA decides the **sequence of amino acids**.', 'card'],
       /* D1.2.10 */
@@ -1168,7 +1168,7 @@
     var gLab = document.createElementNS(NSV, 'g'); svg.appendChild(gLab);
     var lay = null, narrow = false, key = K.pinKey(S);
     /* each step: its motion, then the reading of the names new at its end (WKit.timeline) */
-    var TL = K.timeline(M, 1, MOTION, 'How a protein is made', function (m) { var sc = scene(m); return sc.e > .95 ? LB[sc.k](m).map(function (q) { return q.text; }) : []; }),
+    var TL = K.timeline(M, 1, MOTION, 'How a protein is made', function (m) { var sc = scene(m); return sc.e > .95 ? LB[sc.k](m).map(function (q) { return q.text; }) : []; }, K.readAt(K.readerSteps(STEPS, M, spec.cards))),
         R = TL.R, clock = TL.clock;
     function draw(tt) {
       INSET = uid + 'w';

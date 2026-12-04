@@ -108,7 +108,7 @@
     var lay = null, narrow = false, key = K.pinKey(S), phKey = '';
     /* the motion runs 1.25 times faster than written (the kit's 1.6 made the membrane and fibres too quick to follow); each
        step: its motion, then the reading of the names new at its end (WKit.timeline) */
-    var TL = K.timeline(M, 1.25, MOTION, title, function (m) { return labelsAt(m, 3).map(function (q) { return q.text; }); }),
+    var TL = K.timeline(M, 1.25, MOTION, title, function (m) { return labelsAt(m, 3).map(function (q) { return q.text; }); }, K.readAt(K.readerSteps(STEPS, M, spec.cards))),
         R = TL.R, clock = TL.clock;
     var itemsAt = K.itemsOf(function () { return lay; }, function (tt) { return labelsAt(clock(tt), 3); }, true), memo = {};
     /* a band above the drawing for the phase's name, as tall as the longest still needs at this width, so nothing moves
@@ -341,10 +341,10 @@
       /* D2.1.3: oogenesis, unequal cytokinesis */
       ['ib', 'In a man all four become **sperm cells**. In a woman the cytoplasm divides unequally (**unequal cytokinesis**), so only the largest of the four cells becomes an **egg cell**.']] },
     { h: 'Fertilisation', p: [
-      ['ig', 'One of these cells becomes a **sperm cell**, and an **egg cell** comes from another person. From here the colours show the parents of the new organism: **blue**, the chromosomes from its **father** (in the sperm cell); **orange**, those from its **mother** (in the egg cell).'], ['ig', '', 'card'],
+      ['ig', 'One of these cells becomes a **sperm cell**; an **egg cell** comes from another person. The colours now show the new organism’s parents: **blue**, its **father** (sperm cell); **orange**, its **mother** (egg cell).'], ['ig', '', 'card'],
       ['ig', 'Here the zygote has 4 chromosomes again, 2 pairs.'],
       /* D3.1.6 */
-      ['ib', 'This is why a **sexual life cycle** needs meiosis: without the **halving**, the chromosome number would **double at every fertilisation**. In humans, the membrane of the sperm cell fuses with the membrane of the egg cell, and the sperm nucleus enters; its tail and mitochondria are destroyed. The sperm nucleus becomes larger, the membranes of the two nuclei dissolve, and all the chromosomes take part in **one mitosis**, which gives **two diploid nuclei**.']] }
+      ['ib', 'This is why a **sexual life cycle** needs meiosis: without the **halving**, the chromosome number would **double at every fertilisation**. In humans the membrane of the sperm cell fuses with the membrane of the egg cell; the sperm nucleus enters, and the tail and mitochondria of the sperm are destroyed. The sperm nucleus becomes larger, the two nuclear membranes dissolve, and all the chromosomes take part in **one mitosis**, giving **two diploid nuclei**.']] }
   ];
   var ME_M = [0, 6, 13, 23, 31, 40, 49, 57, 74];
   /* the gametes' nuclei: copy 0 to the left cell, copy 1 to the right */

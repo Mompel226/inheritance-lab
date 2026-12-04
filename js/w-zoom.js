@@ -48,7 +48,7 @@
     { h: 'A body cell', p: [
       ['ig', 'A cell from your body, about 25 micrometres across. Its **nucleus** holds the **chromosomes**: 46 in a human body cell.']] },
     { h: 'Inside the nucleus', p: [
-      ['ig', 'In a working cell each chromosome is a long, very thin thread of **DNA**, folded many times in its own part of the nucleus. Chromosomes are in pairs: 23 pairs in a human body cell. One of each pair came from the mother, and one from the father. Two pairs are coloured here; not all 46 are drawn.']] },
+      ['ig', 'In a working cell each chromosome is a long, very thin thread of **DNA**, folded in its own part of the nucleus. Chromosomes are in pairs, 23 pairs in a human body cell: one of each pair came from the mother, and one from the father. Two pairs are coloured here; not all 46 are drawn.']] },
     { h: 'Wound round proteins', p: [
       /* A1.2.13 (HL), D2.1.6 */
       /* A2.2.6 */
@@ -81,7 +81,7 @@
     { h: 'Inside one chromatid', p: [
       ['bey', 'Enlarged: the end of the long arm of one chromatid. Its DNA and proteins are folded into **thousands of loops**. The ABO gene, lit yellow, is a short length of one loop: about **20,000 base pairs**. The yellow band on a drawing of a chromosome marks its place, but is drawn much larger than the gene.']] },
     { h: 'A pair, and two alleles', p: [
-      ['ig', 'Back to the whole pair: chromosome 9 from the mother and, brought beside it, chromosome 9 from the father. The yellow band marks the place of the **ABO gene**, the same on both. In Iᴬ, the capital **I** stands for the ABO gene, and the small raised letter (ᴬ, ᴮ or ᵒ) shows the **allele**. This person has Iᴬ on one chromosome and Iᵒ on the other. The two chromatids of each chromosome carry the same allele.']] },
+      ['ig', 'Back to the whole pair: chromosome 9 from the mother and, beside it, chromosome 9 from the father. The yellow band is the place of the **ABO gene**, the same on both. In Iᴬ, the capital **I** stands for the ABO gene and the raised letter (ᴬ, ᴮ or ᵒ) for the **allele**: this person has Iᴬ on one chromosome and Iᵒ on the other. The two chromatids of each chromosome carry the same allele.']] },
     { h: 'Two alleles: different bases', p: [
       ['ig', 'Enlarged: the same part of the ABO gene on the two chromosomes (the bases along one strand). **Iᴬ** and **Iᵒ** have the same bases, except one: a G is missing in Iᵒ.'],
       /* D1.2.8, D1.2.11 */
@@ -582,7 +582,7 @@
     var gLab = document.createElementNS(NSV, 'g'); svg.appendChild(gLab);
     var lay = null, narrow = false, key = K.pinKey(S);
     /* each step: its motion, then the reading of the names new at its end (WKit.timeline) */
-    var TL = K.timeline(M, null, MOTION, 'From a cell to a gene', function (m) { var sc = scene(m); return sc.e >= .999 ? LB[sc.k](m).map(function (q) { return q.text; }) : []; }),
+    var TL = K.timeline(M, null, MOTION, 'From a cell to a gene', function (m) { var sc = scene(m); return sc.e >= .999 ? LB[sc.k](m).map(function (q) { return q.text; }) : []; }, K.readAt(K.readerSteps(STEPS, M, spec.cards))),
         R = TL.R, clock = TL.clock;
     function draw(tt) {
       var t = clock(tt), sc = scene(t);
