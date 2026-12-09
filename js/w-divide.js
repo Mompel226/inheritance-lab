@@ -116,10 +116,11 @@
     function phaseRoom() {
       var v = lay.vb, w = v.w - lay.f * .7, rows = 1;
       for (var i = 0; i < M.length - 1; i++) rows = Math.max(rows, D.phaseRows(phasesOfStep(phases, M, i, M[i]), lay.f, w).length);
-      var band = D.phaseBand(lay.f, rows);
+      /* .2 of a font more above the tag, so its words stand 8 px or more inside the picture's top edge (tools/edge-names.mjs, 9 Dec 2026) */
+      var band = D.phaseBand(lay.f, rows) + lay.f * .2;
       svg.setAttribute('viewBox', n1(v.x) + ' ' + n1(v.y - band) + ' ' + n1(v.w) + ' ' + n1(v.h + band));
       bg.setAttribute('y', n1(v.y - band)); bg.setAttribute('height', n1(v.h + band));
-      lay.phX = v.x + lay.f * .35; lay.phY = v.y - band + lay.f * .22; lay.phW = w;
+      lay.phX = v.x + lay.f * .35; lay.phY = v.y - band + lay.f * .42; lay.phW = w;
     }
     function phaseDraw(t, still) {
       var k = 0; for (var i = 0; i < M.length - 1; i++) if (t >= M[i]) k = i;

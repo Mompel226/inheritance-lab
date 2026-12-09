@@ -548,8 +548,8 @@
   function frameOf(svg, bg, model, clipRect, Dw, narrow) {
     var cl = 18 + Math.max(0, Math.min(1, (Dw - 500) / 400));
     var m = K.margins(narrow, cl, cl, 96, 96), ft = K.fitType(Dw, W, m[0], m[1], m[2], m[3], 14.5), f = ft.f;
-    var bandH = narrow ? f * .72 * 2 + 8 : 3 * f * 1.18 + f * .6, pad = 10 + bandH;
-    var vb = { x: -ft.mL, y: -pad, w: W + ft.mL + ft.mR, h: H + 2 * pad, bw: W, bh: H };
+    var bandH = narrow ? f * .72 * 2 + 8 : 3 * f * 1.18 + f * .6, pad = 10 + bandH, padE = narrow ? pad : Math.max(pad, 5 + f * 4.64);   /* three lines of names and 10 px of the edge above them (tools/edge-names.mjs, 9 Dec 2026) */
+    var vb = { x: -ft.mL, y: -padE, w: W + ft.mL + ft.mR, h: H + 2 * padE, bw: W, bh: H };
     svg.setAttribute('viewBox', n1(vb.x) + ' ' + n1(vb.y) + ' ' + n1(vb.w) + ' ' + n1(vb.h));
     bg.setAttribute('x', n1(vb.x)); bg.setAttribute('y', n1(vb.y)); bg.setAttribute('width', n1(vb.w)); bg.setAttribute('height', n1(vb.h)); bg.setAttribute('rx', 18);
     clipRect.setAttribute('x', 0); clipRect.setAttribute('y', 0); clipRect.setAttribute('width', W); clipRect.setAttribute('height', H);
@@ -558,12 +558,13 @@
   }
   /* the names: beside the drawing on ruled level lines, or above and below it; on a phone, numbered pins and their key */
   function names(lay, items, narrow, key) {
-    var vb = lay.vb, o = { font: lay.f, top: vb.y + 6, bottom: vb.y + vb.h - 6, left: -8, right: vb.bw + 8, bandT: lay.bandT, bandB: lay.bandB, bandL: 4, bandR: W - 4, gap: 6 };
+    /* every name 10 px (E) inside the picture's edges, wrapped by its real width; a band holds three lines at most */
+    var vb = lay.vb, E = lay.f * 10 / 14, o = { font: lay.f, top: vb.y + E + lay.f * .13, bottom: vb.y + vb.h - E, left: -8, right: vb.bw + 8, bandT: lay.bandT, bandB: lay.bandB, bandL: Math.max(4, vb.x + E), bandR: Math.min(W - 4, vb.x + vb.w - E), gap: 6, lines: 3, measure: K.nameW };
     function only(f) { return items.filter(f); }
     if (!narrow) {
       key.hidden = true;
-      return L.labels(Object.assign({}, o, { items: only(function (q) { return q.side !== 'R'; }), width: lay.mL - 26 })) +
-             L.labels(Object.assign({}, o, { items: only(function (q) { return q.side === 'R'; }), width: lay.mR - 26 }));
+      return L.labels(Object.assign({}, o, { items: only(function (q) { return q.side !== 'R'; }), width: Math.max(40, lay.mL - 21 - E) })) +
+             L.labels(Object.assign({}, o, { items: only(function (q) { return q.side === 'R'; }), width: Math.max(40, lay.mR - 21 - E) }));
     }
     var P = L.pinLabels(Object.assign({}, o, { items: items, left: -4, right: vb.bw + 4, gap: 4 }));
     key.hidden = !P.order.length;
