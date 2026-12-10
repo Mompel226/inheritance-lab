@@ -281,7 +281,7 @@
     }, function () {
       B.keys().forEach(function (k) { B.mark(k, null); });
       if (advBox) { advBox.remove(); advBox = null; }
-    }, 'Not right yet: the boxes marked in red are wrong. Your letters are kept as you left them.');
+    }, 'Not right yet: look again at the boxes marked wrong. Your letters are kept as you left them.');
     /* kept through a reload (18 Nov 2026, engine.js keepable; an older engine.js has none): t: box -> its letters, each
        {b: the letter, s: a raised letter or ''}; only single letters are drawn back */
     if (U.keepable) U.keepable(c, function () {
